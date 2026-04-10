@@ -1,0 +1,135 @@
+<view class="container">
+  <!-- 返回按钮 -->
+  <view class="back-btn" bindtap="goBack">
+    <text>← 返回</text>
+  </view>
+  
+  <!-- 标题 -->
+  <view class="header">
+    <text class="title">查询结果</text>
+  </view>
+  
+  <!-- 查询参数 -->
+  <view class="params-section" wx:if="{{Object.keys(queryParams).length > 0}}">
+    <view class="params-title">查询条件：</view>
+    <view class="params-list">
+      <view wx:if="{{queryParams.device_id && queryParams.device_id !== 'all'}}" class="param-item">
+        <text class="param-label">设备ID：</text>
+        <text class="param-value">{{queryParams.device_id}}</text>
+      </view>
+      <view wx:if="{{queryParams.create_time && queryParams.create_time !== 'unlimited'}}" class="param-item">
+        <text class="param-label">创建时间：</text>
+        <text class="param-value">{{queryParams.create_time}}</text>
+      </view>
+      <view wx:if="{{queryParams.year_month && queryParams.year_month !== 'unlimited'}}" class="param-item">
+        <text class="param-label">年月：</text>
+        <text class="param-value">{{queryParams.year_month}}</text>
+      </view>
+      <view wx:if="{{queryParams.day && queryParams.day !== 'unlimited'}}" class="param-item">
+        <text class="param-label">日：</text>
+        <text class="param-value">{{queryParams.day}}</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 结果展示区域 -->
+  <scroll-view class="result-scroll" scroll-y>
+    <!-- 统计信息 -->
+    <view class="stats-section" wx:if="{{stats}}">
+      <view class="stats-title">统计信息：</view>
+      <view class="stats-list">
+        <view class="stat-item" wx:if="{{stats.hcho}}">
+          <text class="stat-label">甲醛：</text>
+          <text class="stat-value">平均 {{stats.hcho.avg}} mg/m³，范围 [{{stats.hcho.min}}, {{stats.hcho.max}}]</text>
+        </view>
+        <view class="stat-item" wx:if="{{stats.temperature}}">
+          <text class="stat-label">温度：</text>
+          <text class="stat-value">平均 {{stats.temperature.avg}} ℃，范围 [{{stats.temperature.min}}, {{stats.temperature.max}}]</text>
+        </view>
+        <view class="stat-item" wx:if="{{stats.humidity}}">
+          <text class="stat-label">湿度：</text>
+          <text class="stat-value">平均 {{stats.humidity.avg}} %，范围 [{{stats.humidity.min}}, {{stats.humidity.max}}]</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 数据列表 -->
+    <view class="data-section">
+      <view class="section-title">
+        <text>查询结果 (共 {{queryData.length}} 条)</text>
+      </view>
+      
+      <view wx:if="{{queryData.length === 0}}" class="empty">
+        <text>暂无数据</text>
+      </view>
+      
+      <view wx:else class="data-list">
+        <view 
+          wx:for="{{queryData}}" 
+          wx:key="index"
+          class="data-item"
+        >
+          <view class="item-header">
+            <text class="device">{{item.device_id || '未知设备'}}</text>
+            <text class="time">{{formatTime(item.create_time || item.server_time)}}</text>
+          </view>
+          
+          <view class="data-grid">
+            <view class="data-cell" wx:if="{{item.hcho !== undefined}}">
+              <text class="label">甲醛</text>
+              <text class="value">{{item.hcho_formatted}} mg/m³</text>
+            </view>
+            
+            <view class="data-cell" wx:if="{{item.temperature !== undefined}}">
+              <text class="label">温度</text>
+              <text class="value">{{item.temperature_formatted}} ℃</text>
+            </view>
+  
+            <view class="data-cell" wx:if="{{item.humidity !== undefined}}">
+              <text class="label">湿度</text>
+              <text class="value">{{item.humidity_formatted}} %</text>
+            </view>
+  
+            <view class="data-cell" wx:if="{{item.tvoc !== undefined}}">
+              <text class="label">TVOC</text>
+              <text class="value">{{item.tvoc_formatted}} mg/m³</text>
+            </view>
+  
+            <view class="data-cell" wx:if="{{item.co2 !== undefined}}">
+              <text class="label">CO₂</text>
+              <text class="value">{{item.co2_formatted}} ppm</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 分页信息 -->
+    <view wx:if="{{pagination}}" class="pagination-section">
+      <view class="pagination-info">
+        <text>第 {{pagination.page}} 页 / 共 {{pagination.pages}} 页</text>
+        <text>每页 {{pagination.limit}} 条 / 共 {{pagination.total}} 条</text>
+      </view>
+      
+      <view class="pagination-buttons" wx:if="{{pagination.pages > 1}}">
+        <button 
+          class="pagination-btn prev-btn" 
+          wx:if="{{pagination.page > 1}}"
+          bindtap="loadPrevPage"
+          loading="{{loading}}"
+        >
+          上一页
+        </button>
+        
+        <button 
+          class="pagination-btn next-btn" 
+          wx:if="{{pagination.has_more}}"
+          bindtap="loadNextPage"
+          loading="{{loading}}"
+        >
+          下一页
+        </button>
+      </view>
+    </view>
+  </scroll-view>
+</view>

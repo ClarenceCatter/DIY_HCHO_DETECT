@@ -1,0 +1,13 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/query/query",
+    "pages/result/result"
+  ],
+  "window": {
+    "navigationBarTitleText": "甲醛监测系统",
+    "navigationBarBackgroundColor": "#667eea",
+    "navigationBarTextStyle": "white"
+  },
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,83 @@
+<view class="container">
+  <!-- 返回按钮 -->
+  <view class="back-btn" bindtap="goBack">
+    <text>← 返回</text>
+  </view>
+  
+  <!-- 标题 -->
+  <view class="header">
+    <text class="title">数据查询</text>
+  </view>
+  
+  <!-- 查询表单 -->
+  <view class="form-section">
+    <!-- 设备ID查询 -->
+    <view class="form-group">
+      <text class="label">设备ID</text>
+      <input 
+        class="input" 
+        placeholder="输入设备ID，如：device_01" 
+        value="{{device_id}}"
+        bindinput="onDeviceIdChange"
+      />
+    </view>
+    
+    <!-- 创建时间查询 -->
+    <view class="form-group">
+      <text class="label">创建时间</text>
+      <input 
+        class="input" 
+        placeholder="格式：YYYY-MM-DD 或 YYYY-MM-DD HH:mm:ss" 
+        value="{{create_time}}"
+        bindinput="onCreateTimeChange"
+      />
+    </view>
+    
+    <!-- 年月查询 -->
+    <view class="form-group">
+      <text class="label">年月</text>
+      <input 
+        class="input" 
+        placeholder="格式：YYYY-MM" 
+        value="{{year_month}}"
+        bindinput="onYearMonthChange"
+      />
+    </view>
+    
+    <!-- 日查询 -->
+    <view class="form-group">
+      <text class="label">日</text>
+      <input 
+        class="input" 
+        type="number" 
+        placeholder="输入1-31的数字" 
+        value="{{day}}"
+        bindinput="onDayChange"
+      />
+    </view>
+    
+    <!-- 查询数量 -->
+    <view class="form-group">
+      <text class="label">返回条数</text>
+      <input 
+        class="input" 
+        type="number" 
+        placeholder="默认20，最大1000" 
+        value="{{limit}}"
+        bindinput="onLimitChange"
+      />
+    </view>
+  </view>
+  
+  <!-- 操作按钮 -->
+  <view class="button-group">
+    <button 
+      class="action-btn search-btn" 
+      type="primary" 
+      loading="{{isLoading}}"
+      bindtap="executeQuery"
+    >
+      {{isLoading ? '查询中...' : '搜索'}}
+    </button>
+  </view>
+</view>

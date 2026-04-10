@@ -1,0 +1,15 @@
+{
+  "name": "helloworld-nodejs",
+  "version": "1.0.0",
+  "description": "update the status of all devices according device_id and latest data",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "dependences": {
+    "wx-server-sdk": "latest"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
